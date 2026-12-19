@@ -1,0 +1,41 @@
+:root {
+  color-scheme: dark;
+  --midnight: #061d18; --forest: #123C32; --evergreen: #0B2923; --cranberry: #B8354F; --burgundy: #9D3547;
+  --gold: #D6B36A; --champagne: #E9D7A8; --snow: #F4F7F3; --ice: #9fd3e8; --muted: #b4c7be; --line: rgba(214,179,106,.22);
+  --glass: rgba(255,255,255,.055); --glass-strong: rgba(255,255,255,.09);
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 5rem;
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px;
+  --shadow: 0 10px 40px rgba(0,0,0,.28); --glow: 0 0 30px rgba(214,179,106,.25);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--font-sans); color: var(--snow); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  background: radial-gradient(1100px 650px at 85% -10%, #1d5a49 0%, transparent 60%), radial-gradient(800px 600px at -5% 35%, rgba(157,53,71,.35) 0%, transparent 60%), linear-gradient(180deg, #061d18, #0B2923 55%, #07201b);
+  background-attachment: fixed;
+}
+h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--snow); line-height: 1.15; margin: 0 0 var(--s3); font-weight: 700; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.8rem); } h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+h3, .h3 { font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 var(--s3); }
+p { margin: 0 0 var(--s3); }
+a { color: var(--champagne); text-underline-offset: 3px; } a:hover { color: #fff; }
+img, svg, canvas { max-width: 100%; }
+code { background: rgba(255,255,255,.1); padding: .1rem .4rem; border-radius: 6px; font-size: .88em; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.container { width: min(1160px, 100% - 2rem); margin-inline: auto; }
+.narrow { width: min(760px, 100% - 2rem); margin-inline: auto; }
+.page-pad { padding-block: var(--s6) var(--s8); }
+.center-text { text-align: center; } .muted { color: var(--muted); } .small { font-size: .875rem; } .mt { margin-top: var(--s5); }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 700; color: var(--gold); margin: 0 0 .4rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.page { position: relative; z-index: 2; min-height: 70vh; }
+.snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.skeleton { background: linear-gradient(100deg, rgba(255,255,255,.05) 30%, rgba(255,255,255,.14) 50%, rgba(255,255,255,.05) 70%); background-size: 200% 100%; animation: shimmer 1.3s infinite; border-radius: var(--r-md); }
+.sk-title { height: 44px; width: min(420px, 70%); margin-bottom: 1rem; } .sk-line { height: 18px; width: min(560px, 90%); } .sk-card { height: 190px; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.spinner { width: 34px; height: 34px; border: 3px solid rgba(255,255,255,.2); border-top-color: var(--gold); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+[data-motion='reduced'] *, [data-motion='reduced'] *::before, [data-motion='reduced'] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

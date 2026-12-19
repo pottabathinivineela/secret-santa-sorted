@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.aws-sam/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+.DS_Store
+
+# Local archives
+*.zip
+backend/template.yaml.backup
